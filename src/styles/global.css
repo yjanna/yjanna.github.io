@@ -992,6 +992,7 @@ img {
   right: 0;
   bottom: 0;
   width: min(210px, 34vw);
+  aspect-ratio: 9 / 19;
   margin: 0;
   border: 6px solid #1c1e20;
   border-radius: 34px;
@@ -1015,7 +1016,7 @@ img {
 .mockup-phone img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 5;
+  height: 100%;
   object-fit: cover;
   object-position: top center;
 }
@@ -1032,9 +1033,15 @@ img {
 
   .mockup-phone {
     right: 0;
-    width: 132px;
+    width: 126px;
     border-width: 5px;
     border-radius: 26px;
+  }
+
+  .mockup-notch {
+    top: 6px;
+    width: 44px;
+    height: 12px;
   }
 
   .mockup-browser-bar {
