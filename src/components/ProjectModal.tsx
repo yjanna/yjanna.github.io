@@ -76,9 +76,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </svg>
         </button>
 
-        <div className="modal-image">
-          <img src={project.image} alt={project.imageAlt} />
-        </div>
+        {project.image && (
+          <div className="modal-image">
+            <img src={project.image} alt={project.imageAlt ?? ''} />
+          </div>
+        )}
 
         <div className="modal-body">
           <p className="modal-group">
@@ -107,6 +109,18 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.contribution ?? TODO_TEXT}
               </dd>
             </div>
+            {project.examples && project.examples.length > 0 && (
+              <div>
+                <dt>대표 작업</dt>
+                <dd>
+                  <ul className="modal-examples">
+                    {project.examples.map((example) => (
+                      <li key={example}>{example}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
           </dl>
 
           {project.link && (

@@ -24,7 +24,14 @@ function ProjectCard({
         aria-label={`${project.title} 상세 보기`}
       >
         <span className="project-image">
-          <img src={project.image} alt={project.imageAlt} loading="lazy" />
+          {project.image ? (
+            <img src={project.image} alt={project.imageAlt ?? ''} loading="lazy" />
+          ) : (
+            <span className="project-placeholder" aria-hidden="true">
+              <span className="en-font">{project.group}</span>
+              <strong>{project.title}</strong>
+            </span>
+          )}
         </span>
         <span className="badge-group" aria-hidden="true">
           {project.tags.map((tag) => (

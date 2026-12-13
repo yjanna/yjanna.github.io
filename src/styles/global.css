@@ -473,6 +473,39 @@ img {
   transform: scale(1.07);
 }
 
+/* 이미지 없는 묶음 카드용 플레이스홀더 */
+.project-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(165, 207, 255, 0.55), transparent 55%),
+    linear-gradient(135deg, #16202c, #0a0a0a 70%);
+  color: #f7f7f7;
+  transition: transform 0.4s ease;
+}
+
+.project-card-button:hover .project-placeholder {
+  transform: scale(1.04);
+}
+
+.project-placeholder .en-font {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(165, 207, 255);
+}
+
+.project-placeholder strong {
+  font-size: 18px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
 .badge-group {
   display: flex;
   flex-wrap: wrap;
@@ -781,6 +814,15 @@ img {
 .modal-detail dd.is-todo {
   font-style: italic;
   opacity: 0.8;
+}
+
+.modal-examples {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.modal-examples li + li {
+  margin-top: 4px;
 }
 
 .modal-link {
