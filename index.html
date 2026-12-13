@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anna's Portfolio — 웹 퍼블리셔 안연주</title>
+    <meta
+      name="description"
+      content="웹표준과 웹접근성을 준수하고 반응형과 인터랙션을 구현하는 웹 퍼블리셔 안연주의 포트폴리오입니다."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Anna's Portfolio — 웹 퍼블리셔 안연주" />
+    <meta
+      property="og:description"
+      content="웹표준·웹접근성·반응형·인터랙션을 구현하는 웹 퍼블리셔 안연주의 프로젝트 모음"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <!-- TODO: 배포 도메인이 정해지면 og:url과 og:image를 추가하세요. -->
+
+    <script>
+      // 첫 페인트 전에 테마를 결정해 깜빡임(FOUC)을 막습니다.
+      // 저장된 선택이 있으면 그 값을, 없으면 기기 설정(prefers-color-scheme)을 따릅니다.
+      (function () {
+        try {
+          var saved = localStorage.getItem('anna-portfolio-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
