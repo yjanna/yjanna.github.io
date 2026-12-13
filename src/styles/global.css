@@ -825,6 +825,152 @@ img {
   margin-top: 4px;
 }
 
+/* ---------- Project detail page ---------- */
+
+.project-works-count {
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.detail-back {
+  display: inline-block;
+  margin-bottom: 36px;
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.detail-back:hover {
+  color: var(--accent-strong);
+}
+
+.detail-back-bottom {
+  margin: 56px 0 0;
+}
+
+.detail-group {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.detail-count {
+  margin-left: 12px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.detail-title {
+  margin: 0 0 20px;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.2;
+  word-break: keep-all;
+}
+
+.detail-image {
+  margin: 36px 0 8px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.detail-image img {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-meta {
+  max-width: 860px;
+}
+
+.works {
+  margin-top: 72px;
+}
+
+.works-title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3.4vw, 34px);
+}
+
+.works-total {
+  color: var(--accent-strong);
+}
+
+.works-year {
+  margin-top: 40px;
+}
+
+.works-year-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+
+.works-year-count {
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.works-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.works-item {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 13px 6px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.works-item:hover {
+  background: var(--card);
+}
+
+.works-month {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.works-name,
+.works-link {
+  word-break: keep-all;
+  line-height: 1.5;
+}
+
+.works-link {
+  transition: color 0.2s ease;
+}
+
+.works-link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .modal-link {
   display: inline-block;
   margin-top: 28px;

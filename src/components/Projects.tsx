@@ -1,27 +1,18 @@
 import { useMemo, useState } from 'react';
 import { getGroups, getTagFilters, projects, type Project } from '../data/projects';
-import ProjectModal from './ProjectModal';
+import { megastudyWorks } from '../data/megastudyWorks';
 import Reveal from './Reveal';
 
 const ALL = '전체';
 
-function ProjectCard({
-  project,
-  index,
-  onSelect,
-}: {
-  project: Project;
-  index: number;
-  onSelect: (project: Project) => void;
-}) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const worksCount = megastudyWorks[project.id]?.length ?? 0;
   return (
     <li className="project-card" style={{ animationDelay: `${Math.min(index, 11) * 45}ms` }}>
-      <button
-        type="button"
+      <a
         className="project-card-button"
-        onClick={() => onSelect(project)}
-        aria-haspopup="dialog"
-        aria-label={`${project.title} 상세 보기`}
+        href={`#/projects/${project.id}`}
+        aria-label={`${project.title} 상세 페이지로 이동`}
       >
         <span className="project-image">
           {project.image ? (
@@ -39,20 +30,20 @@ function ProjectCard({
           ))}
         </span>
         <span className="project-title">{project.title}</span>
-        <span className="project-period">{project.period}</span>
-        {project.link && (
-          <span className="project-more" aria-hidden="true">
-            ↗
-          </span>
-        )}
-      </button>
+        <span className="project-period">
+          {project.period}
+          {worksCount > 0 && <span className="project-works-count">작업 {worksCount}건</span>}
+        </span>
+        <span className="project-more" aria-hidden="true">
+          →
+        </span>
+      </a>
     </li>
   );
 }
 
 export default function Projects() {
   const [activeTag, setActiveTag] = useState<string>(ALL);
-  const [selected, setSelected] = useState<Project | null>(null);
 
   // 필터 버튼은 데이터에서 자동 생성됩니다. 새 태그를 넣으면 버튼이 늘어납니다.
   const filters = useMemo(() => getTagFilters(), []);
@@ -112,12 +103,7 @@ export default function Projects() {
               {/* key에 activeTag를 넣어 필터가 바뀔 때 카드 등장 애니메이션이 다시 실행됩니다. */}
               <ul className="project-grid" key={activeTag}>
                 {groupProjects.map((project, i) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    index={i}
-                    onSelect={setSelected}
-                  />
+                  <ProjectCard key={project.id} project={project} index={i} />
                 ))}
               </ul>
             </div>
@@ -126,8 +112,6 @@ export default function Projects() {
 
         {visible.length === 0 && <p className="filter-empty">해당 태그의 프로젝트가 없습니다.</p>}
       </div>
-
-      {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
     </section>
   );
 }

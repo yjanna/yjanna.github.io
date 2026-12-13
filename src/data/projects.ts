@@ -119,6 +119,7 @@ export const projects: Project[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'ASP'],
     contribution: '홈페이지 구축부터 전체 개편, 신규 서비스 프론트엔드 개발까지 담당',
     examples: [
+      '고학년 프라임탭 나의학습방 개편',
       '엠베스트SE 홈페이지 및 영업프로모션 홈페이지',
       '하이엠수학 홈페이지 개발',
       '목달장 전체 프론트·로직·참여 프로세스 및 어드민 개편',

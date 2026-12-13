@@ -1,18 +1,44 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Header, { NAV_ITEMS } from './components/Header';
 import Hero from './components/Hero';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import ProjectDetail from './components/ProjectDetail';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { projects } from './data/projects';
 import { useTheme } from './hooks/useTheme';
 import { useScrollSpy } from './hooks/useScrollSpy';
+
+/** 해시 라우팅: #/projects/<id> 는 상세 페이지, 그 외 해시는 섹션 앵커 */
+function useHashRoute() {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
+  return hash;
+}
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const sectionIds = useMemo(() => NAV_ITEMS.map((item) => item.id), []);
   const activeSection = useScrollSpy(sectionIds);
+  const hash = useHashRoute();
+
+  const detailId = hash.startsWith('#/projects/') ? hash.slice('#/projects/'.length) : null;
+  const detailProject = detailId ? projects.find((p) => p.id === detailId) : undefined;
+
+  // 상세 페이지에서 섹션 앵커로 돌아올 때 해당 섹션으로 스크롤
+  useEffect(() => {
+    if (detailProject) return;
+    const id = hash.replace('#', '');
+    if (id && (sectionIds as string[]).includes(id)) {
+      document.getElementById(id)?.scrollIntoView();
+    }
+  }, [hash, detailProject, sectionIds]);
 
   return (
     <>
@@ -21,11 +47,17 @@ export default function App() {
       </a>
       <Header theme={theme} onToggleTheme={toggleTheme} activeSection={activeSection} />
       <main>
-        <Hero />
-        <Skills />
-        <Projects />
-        <About />
-        <Contact />
+        {detailProject ? (
+          <ProjectDetail project={detailProject} />
+        ) : (
+          <>
+            <Hero />
+            <Skills />
+            <Projects />
+            <About />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
     </>
