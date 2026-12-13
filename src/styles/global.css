@@ -932,6 +932,100 @@ img {
   max-width: 860px;
 }
 
+/* PC + 모바일 기기 목업 */
+.mockup {
+  position: relative;
+  max-width: 880px;
+  margin: 40px 0 16px;
+  padding-bottom: 28px;
+}
+
+.mockup-pc {
+  margin: 0;
+  max-width: 720px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+
+.mockup-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.mockup-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.mockup-url {
+  margin-left: 10px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.mockup-pc img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+.mockup-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(210px, 34vw);
+  margin: 0;
+  border: 6px solid #1c1e20;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+
+.mockup-notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 16px;
+  border-radius: 999px;
+  background: #1c1e20;
+  z-index: 1;
+}
+
+.mockup-phone img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 17;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 640px) {
+  .mockup {
+    padding-bottom: 64px;
+  }
+
+  .mockup-phone {
+    width: 150px;
+  }
+}
+
 .works {
   margin-top: 72px;
 }

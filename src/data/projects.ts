@@ -20,6 +20,9 @@ export interface Project {
   /** 썸네일. 없으면 그라데이션 플레이스홀더가 표시됩니다. */
   image?: string;
   imageAlt?: string;
+  /** 상세 페이지 목업용 PC/모바일 캡처. 둘 다 있으면 기기 목업으로 표시됩니다. */
+  pcImage?: string;
+  mobileImage?: string;
   /** 소속 그룹 (예: '메가스터디교육', '프리랜서', '(주)아이디벨') */
   group: string;
   /** 묶음 카드의 대표 작업 목록. 모달에 표시됩니다. */
@@ -44,6 +47,8 @@ export const projects: Project[] = [
     period: '2024.03 ~',
     tags: ['PC', 'MOBILE', 'TABLET'],
     image: 'https://img1s.mbest.co.kr/robot/SNS_600x300_251211p.jpg',
+    pcImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/promo-pc.jpg',
+    mobileImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/promo-mo.jpg',
     imageAlt: '엘리하이 겨울 대모집 프로모션 페이지',
     group: '메가스터디교육',
     role: '유초중사업본부 디자인팀 퍼블리싱파트에서 엘리하이·엠베스트 등 교육 서비스의 프로모션과 이벤트 페이지를 PC·모바일·태블릿 대응으로 제작',
@@ -62,6 +67,8 @@ export const projects: Project[] = [
     period: '2024.03 ~',
     tags: ['PC', 'MOBILE'],
     image: 'https://img1s.mbest.co.kr/Robot/sns_240705e_03.png',
+    pcImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/briefing-pc.jpg',
+    mobileImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/briefing-mo.jpg',
     imageAlt: '엠베스트 온라인 설명회 페이지',
     group: '메가스터디교육',
     role: '엘리하이·엠베스트 온/오프라인 설명회 신청 페이지와 후기 페이지 제작, 당일 시청 페이지 전환과 설문조사 이벤트 추가',
@@ -79,6 +86,8 @@ export const projects: Project[] = [
     period: '2024.03 ~',
     tags: ['PC', 'MOBILE', 'TABLET'],
     image: 'https://img1s.mbest.co.kr/Robot/600x300_251224L.jpg',
+    pcImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/lecture-pc.jpg',
+    mobileImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/lecture-mo.jpg',
     imageAlt: '클로즈업 베스트 강좌 PR 페이지',
     group: '메가스터디교육',
     role: '강사별 강좌 소개와 베스트 강좌 PR 페이지를 시리즈 형태로 제작',
@@ -96,6 +105,8 @@ export const projects: Project[] = [
     period: '2024.03 ~',
     tags: ['PC', 'MOBILE'],
     image: 'https://img1s.mbest.co.kr/Pub_event/20220517c/top.jpg',
+    pcImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/partner-pc.jpg',
+    mobileImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/partner-mo.jpg',
     imageAlt: '군인공제회 제휴 판매 페이지',
     group: '메가스터디교육',
     role: '복지몰 입점용 제휴 상품 페이지와 기관 제휴 판매 페이지의 프론트·어드민·외부 디자인 작업',
@@ -113,6 +124,8 @@ export const projects: Project[] = [
     period: '2024.03 ~',
     tags: ['PC', 'MOBILE'],
     image: 'https://img1s.mbest.co.kr/Robot/600x300_250711h.jpg',
+    pcImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/service-pc.jpg',
+    mobileImage: 'https://raw.githubusercontent.com/yjanna/yjanna.github.io/main/public/images/service-mo.jpg',
     imageAlt: '하이엠수학 홈페이지',
     group: '메가스터디교육',
     role: '서비스 홈페이지 구축과 개편, 신규 서비스 화면 개발',

@@ -43,12 +43,35 @@ export default function ProjectDetail({ project }: { project: Project }) {
           </ul>
         </Reveal>
 
-        {project.image && (
+        {project.pcImage && project.mobileImage ? (
           <Reveal delay={80}>
-            <div className="detail-image">
-              <img src={project.image} alt={project.imageAlt ?? ''} />
+            <div className="mockup" aria-label={`${project.title} PC와 모바일 화면`}>
+              <figure className="mockup-pc">
+                <span className="mockup-browser-bar" aria-hidden="true">
+                  <span className="mockup-dot" />
+                  <span className="mockup-dot" />
+                  <span className="mockup-dot" />
+                  <span className="mockup-url en-font">{project.group}</span>
+                </span>
+                <img src={project.pcImage} alt={`${project.imageAlt ?? project.title} PC 화면`} />
+              </figure>
+              <figure className="mockup-phone">
+                <span className="mockup-notch" aria-hidden="true" />
+                <img
+                  src={project.mobileImage}
+                  alt={`${project.imageAlt ?? project.title} 모바일 화면`}
+                />
+              </figure>
             </div>
           </Reveal>
+        ) : (
+          project.image && (
+            <Reveal delay={80}>
+              <div className="detail-image">
+                <img src={project.image} alt={project.imageAlt ?? ''} />
+              </div>
+            </Reveal>
+          )
         )}
 
         <dl className="modal-detail detail-meta">
