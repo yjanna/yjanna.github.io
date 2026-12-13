@@ -1011,9 +1011,9 @@ img {
 .mockup-phone img {
   display: block;
   width: 100%;
-  aspect-ratio: 9 / 17;
+  aspect-ratio: 3 / 5;
   object-fit: cover;
-  object-position: top;
+  object-position: top center;
 }
 
 @media (max-width: 640px) {
