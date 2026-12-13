@@ -1,9 +1,14 @@
 import { useMemo, useState } from 'react';
-import { getGroups, getTagFilters, projects, type Project } from '../data/projects';
+import { projects, type Project } from '../data/projects';
 import { megastudyWorks } from '../data/megastudyWorks';
 import Reveal from './Reveal';
 
-const ALL = '전체';
+/** 회사 탭 (최신순). group 값과 일치해야 합니다. */
+const COMPANY_TABS = [
+  { group: '메가스터디교육', label: '메가스터디교육', period: '2024.03 ~' },
+  { group: '프리랜서', label: '프리랜서', period: '2023.12 ~ 2024.02' },
+  { group: '(주)아이디벨', label: '(주)아이디벨', period: '2021.09 ~ 2023.11' },
+] as const;
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const worksCount = megastudyWorks[project.id]?.length ?? 0;
@@ -43,16 +48,21 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export default function Projects() {
-  const [activeTag, setActiveTag] = useState<string>(ALL);
+  const [activeGroup, setActiveGroup] = useState<string>(COMPANY_TABS[0].group);
 
-  // 필터 버튼은 데이터에서 자동 생성됩니다. 새 태그를 넣으면 버튼이 늘어납니다.
-  const filters = useMemo(() => getTagFilters(), []);
-  const groups = useMemo(() => getGroups(), []);
+  const counts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const tab of COMPANY_TABS) {
+      map.set(tab.group, projects.filter((p) => p.group === tab.group).length);
+    }
+    return map;
+  }, []);
 
   const visible = useMemo(
-    () => (activeTag === ALL ? projects : projects.filter((p) => p.tags.includes(activeTag))),
-    [activeTag],
+    () => projects.filter((p) => p.group === activeGroup),
+    [activeGroup],
   );
+  const activeTab = COMPANY_TABS.find((tab) => tab.group === activeGroup);
 
   return (
     <section id="projects" className="section" aria-labelledby="projects-title">
@@ -63,54 +73,33 @@ export default function Projects() {
           </h2>
         </Reveal>
 
-        <div className="filter-bar" role="group" aria-label="프로젝트 태그 필터">
-          <button
-            type="button"
-            className={activeTag === ALL ? 'is-active' : undefined}
-            aria-pressed={activeTag === ALL}
-            onClick={() => setActiveTag(ALL)}
-          >
-            {ALL} <span className="filter-count">{projects.length}</span>
-          </button>
-          {filters.map(({ tag, count }) => (
+        <div className="company-tabs" role="tablist" aria-label="회사별 프로젝트">
+          {COMPANY_TABS.map((tab) => (
             <button
-              key={tag}
+              key={tab.group}
               type="button"
-              className={activeTag === tag ? 'is-active' : undefined}
-              aria-pressed={activeTag === tag}
-              onClick={() => setActiveTag(tag)}
+              role="tab"
+              aria-selected={activeGroup === tab.group}
+              className={activeGroup === tab.group ? 'is-active' : undefined}
+              onClick={() => setActiveGroup(tab.group)}
             >
-              {tag} <span className="filter-count">{count}</span>
+              {tab.label}
+              <span className="company-tab-period en-font">{tab.period}</span>
+              <span className="filter-count">{counts.get(tab.group)}</span>
             </button>
           ))}
         </div>
 
         <p className="filter-result" aria-live="polite">
-          {activeTag === ALL
-            ? `전체 ${visible.length}개 프로젝트`
-            : `${activeTag} 태그 프로젝트 ${visible.length}개`}
+          {activeTab?.label} · {activeTab?.period} · {visible.length}개 프로젝트
         </p>
 
-        {groups.map((group) => {
-          const groupProjects = visible.filter((p) => p.group === group);
-          if (groupProjects.length === 0) return null;
-          return (
-            <div key={group} className="project-group">
-              <h3 className="project-group-title">
-                {group}
-                <span className="project-group-count">{groupProjects.length}</span>
-              </h3>
-              {/* key에 activeTag를 넣어 필터가 바뀔 때 카드 등장 애니메이션이 다시 실행됩니다. */}
-              <ul className="project-grid" key={activeTag}>
-                {groupProjects.map((project, i) => (
-                  <ProjectCard key={project.id} project={project} index={i} />
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-
-        {visible.length === 0 && <p className="filter-empty">해당 태그의 프로젝트가 없습니다.</p>}
+        {/* key에 activeGroup을 넣어 탭이 바뀔 때 카드 등장 애니메이션이 다시 실행됩니다. */}
+        <ul className="project-grid" key={activeGroup}>
+          {visible.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} />
+          ))}
+        </ul>
       </div>
     </section>
   );

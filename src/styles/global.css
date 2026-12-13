@@ -388,6 +388,42 @@ img {
   color: var(--text-muted);
 }
 
+/* 회사 탭 */
+.company-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.company-tabs button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.company-tabs button:hover {
+  background: var(--nav-hover-bg);
+}
+
+.company-tabs button.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.company-tab-period {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
 .project-group {
   margin-top: 44px;
 }
@@ -877,6 +913,7 @@ img {
 }
 
 .detail-image {
+  max-width: 760px;
   margin: 36px 0 8px;
   border-radius: 20px;
   overflow: hidden;
@@ -885,8 +922,9 @@ img {
 
 .detail-image img {
   width: 100%;
-  aspect-ratio: 16 / 7;
+  max-height: 520px;
   object-fit: cover;
+  object-position: top;
   display: block;
 }
 
