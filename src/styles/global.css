@@ -863,6 +863,10 @@ img {
 
 /* ---------- Project detail page ---------- */
 
+.detail {
+  padding-top: calc(70px + 48px);
+}
+
 .project-works-count {
   margin-left: 10px;
   padding: 2px 10px;
@@ -1018,11 +1022,27 @@ img {
 
 @media (max-width: 640px) {
   .mockup {
-    padding-bottom: 64px;
+    margin-top: 28px;
+    padding-bottom: 44px;
+  }
+
+  .mockup-pc {
+    max-width: 84%;
   }
 
   .mockup-phone {
-    width: 150px;
+    right: 0;
+    width: 132px;
+    border-width: 5px;
+    border-radius: 26px;
+  }
+
+  .mockup-browser-bar {
+    padding: 8px 10px;
+  }
+
+  .mockup-url {
+    display: none;
   }
 }
 
@@ -1168,8 +1188,38 @@ img {
 }
 
 @media (max-width: 820px) {
+  .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 8px;
+    row-gap: 6px;
+  }
   .header-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .header-nav::-webkit-scrollbar {
     display: none;
+  }
+  .header-nav ul {
+    width: max-content;
+  }
+  .header-nav a {
+    padding: 5px 12px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .section {
+    scroll-margin-top: 104px;
+  }
+  .intro {
+    padding-top: calc(104px + 40px);
+  }
+  .detail {
+    padding-top: calc(104px + 32px);
   }
   .project-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1184,9 +1234,67 @@ img {
 }
 
 @media (max-width: 540px) {
+  .section {
+    padding: 52px 0;
+  }
+  .intro {
+    padding-top: calc(104px + 40px);
+  }
+  .detail {
+    padding-top: calc(104px + 32px);
+  }
+  .section-title {
+    margin-bottom: 26px;
+    font-size: 30px;
+  }
+  .intro-en {
+    font-size: 40px;
+  }
+  .company-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -20px 14px;
+    padding: 2px 20px 8px;
+    scrollbar-width: none;
+  }
+  .company-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .company-tabs button {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .company-tab-period {
+    display: none;
+  }
   .project-grid,
   .skill-grid {
     grid-template-columns: 1fr;
+  }
+  .project-card-button {
+    padding: 16px;
+  }
+  .project-image {
+    aspect-ratio: 16 / 10;
+    margin-bottom: 16px;
+  }
+  .detail-title {
+    font-size: 30px;
+  }
+  .detail-back {
+    margin-bottom: 24px;
+  }
+  .works {
+    margin-top: 52px;
+  }
+  .works-item {
+    gap: 12px;
+    padding: 12px 2px;
+  }
+  .contact-email {
+    font-size: 30px;
   }
   .theme-toggle-label {
     display: none;

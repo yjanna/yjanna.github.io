@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Header, { NAV_ITEMS } from './components/Header';
 import Hero from './components/Hero';
 import Skills from './components/Skills';
@@ -31,12 +31,18 @@ export default function App() {
   const detailId = hash.startsWith('#/projects/') ? hash.slice('#/projects/'.length) : null;
   const detailProject = detailId ? projects.find((p) => p.id === detailId) : undefined;
 
-  // 상세 페이지에서 섹션 앵커로 돌아올 때 해당 섹션으로 스크롤
+  // 상세 페이지에서 섹션 앵커로 돌아올 때만 직접 스크롤합니다.
+  // 홈 안에서의 앵커 이동은 브라우저 기본 동작(scroll-margin 적용)에 맡깁니다.
+  const wasDetailRef = useRef(false);
   useEffect(() => {
-    if (detailProject) return;
+    const wasDetail = wasDetailRef.current;
+    wasDetailRef.current = Boolean(detailProject);
+    if (!wasDetail || detailProject) return;
     const id = hash.replace('#', '');
     if (id && (sectionIds as string[]).includes(id)) {
-      document.getElementById(id)?.scrollIntoView();
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'auto' });
+      });
     }
   }, [hash, detailProject, sectionIds]);
 
