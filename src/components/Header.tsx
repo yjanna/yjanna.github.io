@@ -13,25 +13,24 @@ interface HeaderProps {
 export default function Header({ activeSection }: HeaderProps) {
   return (
     <header className="site-header">
-      <div className="inner header-inner">
-        <p className="header-logo">
-          <a href="#intro">
-            Yeonju An <span className="header-logo-sub">— Web Publisher</span>
-          </a>
-        </p>
-
+      <div className="header-pill">
+        <a className="header-logo" href="#intro" aria-label="처음으로">
+          <span className="logo-mark" aria-hidden="true">
+            A
+          </span>
+          <span className="logo-text">
+            Yeonju An<em>Web Publisher</em>
+          </span>
+        </a>
         <nav className="header-nav" aria-label="주요 섹션">
           <ul>
-            {NAV_ITEMS.map((item, i) => (
+            {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   className={activeSection === item.id ? 'is-active' : undefined}
                   aria-current={activeSection === item.id ? 'true' : undefined}
                 >
-                  <span className="nav-num" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
                   {item.label}
                 </a>
               </li>

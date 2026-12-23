@@ -7,21 +7,23 @@ export default function Skills() {
       <div className="inner">
         <Reveal>
           <div className="section-head">
-            <span className="section-num" aria-hidden="true">
-              02
-            </span>
+            <p className="eyebrow">02 · What I use</p>
             <h2 id="skills-title" className="section-title">
               Skills
             </h2>
           </div>
         </Reveal>
 
-        <div className="skill-grid">
+        <div className="bento bento-skills">
           {skillGroups.map((group, i) => (
-            <Reveal key={group.title} delay={i * 80}>
-              <article className="skill-card">
+            <Reveal
+              key={group.title}
+              className={`bento-cell ${i === 0 ? 'cell-skill-wide' : ''}`}
+              delay={i * 80}
+            >
+              <article className="card card-skill">
                 <h3>{group.title}</h3>
-                <ul className="skill-chips">
+                <ul className="chip-list">
                   {group.skills.map((skill) => (
                     <li key={skill}>{skill}</li>
                   ))}

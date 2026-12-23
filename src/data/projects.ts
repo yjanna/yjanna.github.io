@@ -25,6 +25,8 @@ export interface Project {
   mobileImage?: string;
   /** 소속 그룹 (예: '메가스터디교육', '프리랜서', '(주)아이디벨') */
   group: string;
+  /** 벤토 그리드에 카드로 노출할 대표작. 없으면 아카이브 리스트 행으로 표시됩니다. */
+  featured?: boolean;
   /** 묶음 카드의 대표 작업 목록. 모달에 표시됩니다. */
   examples?: string[];
   // ---- 상세 모달용 (TODO: 실제 내용으로 채워주세요) ----
@@ -156,6 +158,7 @@ export const projects: Project[] = [
   // ---------- (주)아이디벨 ----------
   {
     id: 'okta',
+    featured: true,
     title: '세계한인경제인대회 참가 신청 페이지 구축',
     period: '2023.08 ~ 2023.09',
     tags: ['반응형', 'PC', 'MOBILE'],
@@ -175,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     id: 'sejongpac',
+    featured: true,
     title: '세종문화회관 디지털 티켓 UI 화면 구축 및 좌석현황 화면 리뉴얼',
     period: '2023.06',
     tags: ['MOBILE', 'TABLET'],
@@ -185,6 +189,7 @@ export const projects: Project[] = [
   },
   {
     id: 'bondosirak',
+    featured: true,
     title: '본도시락 랜딩페이지 구축',
     period: '2023.05',
     tags: ['반응형', 'PC', 'MOBILE', 'GSAP'],
@@ -195,6 +200,7 @@ export const projects: Project[] = [
   },
   {
     id: 'miut',
+    featured: true,
     title: '골프존마켓이웃 WEB & APP 리뉴얼',
     period: '2023.03',
     tags: ['MOBILE', 'WEBAPP', 'VUE'],
@@ -215,6 +221,7 @@ export const projects: Project[] = [
   },
   {
     id: 'kepco-5g',
+    featured: true,
     title: '한전 5G망 운영관리시스템 구축',
     period: '2022.12 ~ 2023.02',
     tags: ['PC', 'VUE'],
@@ -234,6 +241,7 @@ export const projects: Project[] = [
   },
   {
     id: 'honda-admin',
+    featured: true,
     title: '혼다코리아 온라인 플랫폼 관리자 페이지 구축',
     period: '2022.10 ~ 2023.05',
     tags: ['PC'],
@@ -261,6 +269,7 @@ export const projects: Project[] = [
   },
   {
     id: 'i-mate',
+    featured: true,
     title: '인천테크노파크 제조기술 연계 플랫폼 I-Mate 리뉴얼',
     period: '2022.05 ~ 2022.11',
     tags: ['반응형', 'PC', 'MOBILE', 'VUE'],
@@ -280,6 +289,7 @@ export const projects: Project[] = [
   },
   {
     id: 'golping',
+    featured: true,
     title: '골핑 WEB & APP 리뉴얼',
     period: '2021.10 ~ 2022.01',
     tags: ['MOBILE', 'WEBAPP', 'VUE'],

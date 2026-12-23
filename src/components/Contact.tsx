@@ -19,7 +19,6 @@ export default function Contact() {
       await navigator.clipboard.writeText(profile.email);
       showToast('이메일 주소가 복사됐어요.');
     } catch {
-      // 클립보드 권한이 없는 환경에서는 mailto로 안내합니다.
       showToast('복사에 실패했어요. 메일 앱으로 열어주세요.');
     }
   };
@@ -28,25 +27,26 @@ export default function Contact() {
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="inner">
         <Reveal>
-          <div className="section-head">
-            <span className="section-num" aria-hidden="true">
-              05
-            </span>
-            <h2 id="contact-title" className="section-title">
-              Contact
+          <article className="card card-contact">
+            <p className="eyebrow">05 · Contact</p>
+            <h2 id="contact-title" className="contact-title">
+              함께 만들
+              <br />
+              <span className="grad-text">프로젝트가 있나요?</span>
             </h2>
-          </div>
-          <a className="contact-email" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-          <p className="contact-text">
-            합류 혹은 협업을 제안하고자 하신다면 메일을 보내주세요.
-            <br />
-            멋진 프로젝트를 함께할 동료들을 기다리고 있습니다!
-          </p>
-          <button type="button" className="copy-button" onClick={copyEmail}>
-            이메일 복사하기
-          </button>
+            <p className="contact-text">
+              합류 혹은 협업을 제안하고자 하신다면 메일을 보내주세요.
+              멋진 프로젝트를 함께할 동료들을 기다리고 있습니다!
+            </p>
+            <div className="contact-actions">
+              <a className="btn btn-primary btn-lg" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
+              <button type="button" className="btn btn-ghost btn-lg" onClick={copyEmail}>
+                이메일 복사하기
+              </button>
+            </div>
+          </article>
         </Reveal>
       </div>
 

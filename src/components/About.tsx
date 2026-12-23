@@ -1,9 +1,9 @@
 import { education, experience, profile, type HistoryItem } from '../data/profile';
 import Reveal from './Reveal';
 
-function HistoryList({ title, items }: { title: string; items: HistoryItem[] }) {
+function HistoryCard({ title, items }: { title: string; items: HistoryItem[] }) {
   return (
-    <div className="history">
+    <article className="card card-history">
       <h3>{title}</h3>
       <ul>
         {items.map((item) => (
@@ -16,7 +16,7 @@ function HistoryList({ title, items }: { title: string; items: HistoryItem[] }) 
           </li>
         ))}
       </ul>
-    </div>
+    </article>
   );
 }
 
@@ -26,37 +26,46 @@ export default function About() {
       <div className="inner">
         <Reveal>
           <div className="section-head">
-            <span className="section-num" aria-hidden="true">
-              04
-            </span>
+            <p className="eyebrow">04 · About me</p>
             <h2 id="about-title" className="section-title">
               About
             </h2>
           </div>
-          <p className="about-lead">화면을 그리는 퍼블리셔, {profile.nameKo}입니다.</p>
         </Reveal>
 
-        <div className="about-layout">
-          <Reveal>
-            <div className="about-text">
+        <div className="bento bento-about">
+          <Reveal className="bento-cell cell-about-text">
+            <article className="card card-about">
+              <p className="about-lead">
+                사용자 경험을 먼저 생각하고,
+                <br />
+                <span className="grad-text">디자인을 화면으로 정확히</span> 옮깁니다.
+              </p>
               {profile.about.map((paragraph) => (
-                <p key={paragraph.slice(0, 20)}>{paragraph}</p>
+                <p key={paragraph.slice(0, 20)} className="about-para">
+                  {paragraph}
+                </p>
               ))}
-            </div>
+            </article>
           </Reveal>
-          <Reveal delay={120}>
-            <figure className="about-visual">
+
+          <Reveal className="bento-cell cell-about-visual" delay={100}>
+            <figure className="card card-visual">
               <img src={profile.aboutImage} alt={profile.aboutImageAlt} loading="lazy" />
+              <figcaption>
+                {profile.nameEn} · {profile.roleEn}
+              </figcaption>
             </figure>
           </Reveal>
-        </div>
 
-        <Reveal>
-          <div className="history-grid">
-            <HistoryList title="Experience" items={experience} />
-            <HistoryList title="Education" items={education} />
-          </div>
-        </Reveal>
+          <Reveal className="bento-cell cell-history" delay={160}>
+            <HistoryCard title="Experience" items={experience} />
+          </Reveal>
+
+          <Reveal className="bento-cell cell-history" delay={220}>
+            <HistoryCard title="Education" items={education} />
+          </Reveal>
+        </div>
       </div>
     </section>
   );
