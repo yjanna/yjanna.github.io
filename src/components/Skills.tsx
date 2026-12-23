@@ -6,16 +6,21 @@ export default function Skills() {
     <section id="skills" className="section" aria-labelledby="skills-title">
       <div className="inner">
         <Reveal>
-          <h2 id="skills-title" className="section-title en-font">
-            Skills
-          </h2>
+          <div className="section-head">
+            <span className="section-num" aria-hidden="true">
+              02
+            </span>
+            <h2 id="skills-title" className="section-title">
+              Skills
+            </h2>
+          </div>
         </Reveal>
 
         <div className="skill-grid">
           {skillGroups.map((group, i) => (
             <Reveal key={group.title} delay={i * 80}>
               <article className="skill-card">
-                <h3 className="en-font">{group.title}</h3>
+                <h3>{group.title}</h3>
                 <ul className="skill-chips">
                   {group.skills.map((skill) => (
                     <li key={skill}>{skill}</li>

@@ -51,7 +51,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                   <span className="mockup-dot" />
                   <span className="mockup-dot" />
                   <span className="mockup-dot" />
-                  <span className="mockup-url en-font">{project.group}</span>
+                  <span className="mockup-url">{project.group}</span>
                 </span>
                 <img src={project.pcImage} alt={`${project.imageAlt ?? project.title} PC 화면`} />
               </figure>
@@ -105,7 +105,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
 
         {project.link && (
           <a
-            className="modal-link en-font"
+            className="modal-link"
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
@@ -124,14 +124,14 @@ export default function ProjectDetail({ project }: { project: Project }) {
               const yearWorks = works.filter((w) => w.year === year);
               return (
                 <div key={year} className="works-year">
-                  <h4 className="works-year-title en-font">
+                  <h4 className="works-year-title">
                     {year}
                     <span className="works-year-count">{yearWorks.length}</span>
                   </h4>
                   <ul className="works-list">
                     {yearWorks.map((work, i) => (
                       <li key={`${work.year}-${work.month}-${i}`} className="works-item">
-                        <span className="works-month en-font">
+                        <span className="works-month">
                           {String(work.month).padStart(2, '0')}
                         </span>
                         {work.link ? (

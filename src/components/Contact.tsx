@@ -28,10 +28,15 @@ export default function Contact() {
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="inner">
         <Reveal>
-          <h2 id="contact-title" className="section-title en-font">
-            Contact
-          </h2>
-          <a className="contact-email en-font" href={`mailto:${profile.email}`}>
+          <div className="section-head">
+            <span className="section-num" aria-hidden="true">
+              05
+            </span>
+            <h2 id="contact-title" className="section-title">
+              Contact
+            </h2>
+          </div>
+          <a className="contact-email" href={`mailto:${profile.email}`}>
             {profile.email}
           </a>
           <p className="contact-text">

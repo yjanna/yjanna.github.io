@@ -8,7 +8,6 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { projects } from './data/projects';
-import { useTheme } from './hooks/useTheme';
 import { useScrollSpy } from './hooks/useScrollSpy';
 
 /** 해시 라우팅: #/projects/<id> 는 상세 페이지, 그 외 해시는 섹션 앵커 */
@@ -23,7 +22,6 @@ function useHashRoute() {
 }
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
   const sectionIds = useMemo(() => NAV_ITEMS.map((item) => item.id), []);
   const activeSection = useScrollSpy(sectionIds);
   const hash = useHashRoute();
@@ -51,7 +49,7 @@ export default function App() {
       <a className="skip-link" href="#projects">
         프로젝트로 건너뛰기
       </a>
-      <Header theme={theme} onToggleTheme={toggleTheme} activeSection={activeSection} />
+      <Header activeSection={activeSection} />
       <main>
         {detailProject ? (
           <ProjectDetail project={detailProject} />

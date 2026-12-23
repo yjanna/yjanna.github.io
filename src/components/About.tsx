@@ -4,7 +4,7 @@ import Reveal from './Reveal';
 function HistoryList({ title, items }: { title: string; items: HistoryItem[] }) {
   return (
     <div className="history">
-      <h3 className="en-font">{title}</h3>
+      <h3>{title}</h3>
       <ul>
         {items.map((item) => (
           <li key={`${item.title}-${item.period}`}>
@@ -25,10 +25,15 @@ export default function About() {
     <section id="about" className="section" aria-labelledby="about-title">
       <div className="inner">
         <Reveal>
-          <h2 id="about-title" className="section-title en-font">
-            About
-          </h2>
-          <p className="about-lead en-font">Hi, This is {profile.nickname}</p>
+          <div className="section-head">
+            <span className="section-num" aria-hidden="true">
+              04
+            </span>
+            <h2 id="about-title" className="section-title">
+              About
+            </h2>
+          </div>
+          <p className="about-lead">화면을 그리는 퍼블리셔, {profile.nameKo}입니다.</p>
         </Reveal>
 
         <div className="about-layout">

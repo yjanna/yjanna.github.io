@@ -43,7 +43,7 @@ function CountUp({ value, label }: { value: number; label: string }) {
 
   return (
     <div className="stat" ref={ref}>
-      <span className="stat-number en-font" aria-label={`${label} ${value}건`}>
+      <span className="stat-number" aria-label={`${label} ${value}건`}>
         {display}
       </span>
       <span className="stat-label" aria-hidden="true">
@@ -61,16 +61,23 @@ export default function Hero() {
     <section id="intro" className="section intro" aria-labelledby="intro-title">
       <div className="inner">
         <Reveal>
-          <h1 id="intro-title" className="intro-en en-font">
-            Welcome! I'm {profile.nameEn},
-            <br />a {profile.roleEn}.
+          <p className="intro-eyebrow">
+            <span>Portfolio</span>
+            <span aria-hidden="true">—</span>
+            <span>2021 — Present</span>
+          </p>
+          <h1 id="intro-title" className="intro-title">
+            안연주
+            <span className="intro-title-en">
+              {profile.nameEn}, {profile.roleEn}
+            </span>
           </h1>
         </Reveal>
 
         <Reveal delay={120}>
           <div className="intro-ko">
             <p>{profile.intro}</p>
-            <div className="intro-menu en-font">
+            <div className="intro-menu">
               <a href="#about">About me</a>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </div>

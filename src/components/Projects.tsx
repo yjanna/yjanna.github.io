@@ -1,105 +1,87 @@
-import { useMemo, useState } from 'react';
 import { projects, type Project } from '../data/projects';
 import { megastudyWorks } from '../data/megastudyWorks';
 import Reveal from './Reveal';
 
-/** 회사 탭 (최신순). group 값과 일치해야 합니다. */
-const COMPANY_TABS = [
+/** 회사별 섹션 (최신순). group 값과 일치해야 합니다. */
+const COMPANY_SECTIONS = [
   { group: '메가스터디교육', label: '메가스터디교육', period: '2024.03 ~' },
   { group: '프리랜서', label: '프리랜서', period: '2023.12 ~ 2024.02' },
   { group: '(주)아이디벨', label: '(주)아이디벨', period: '2021.09 ~ 2023.11' },
 ] as const;
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectRow({ project, index }: { project: Project; index: number }) {
   const worksCount = megastudyWorks[project.id]?.length ?? 0;
   return (
-    <li className="project-card" style={{ animationDelay: `${Math.min(index, 11) * 45}ms` }}>
+    <li className="index-row">
       <a
-        className="project-card-button"
+        className="index-link"
         href={`#/projects/${project.id}`}
         aria-label={`${project.title} 상세 페이지로 이동`}
       >
-        <span className="project-image">
-          {project.image ? (
-            <img src={project.image} alt={project.imageAlt ?? ''} loading="lazy" />
-          ) : (
-            <span className="project-placeholder" aria-hidden="true">
-              <span className="en-font">{project.group}</span>
-              <strong>{project.title}</strong>
-            </span>
-          )}
+        <span className="index-num" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
         </span>
-        <span className="badge-group" aria-hidden="true">
-          {project.tags.map((tag) => (
-            <span key={tag}># {tag}</span>
-          ))}
+        <span className="index-main">
+          <span className="index-title">
+            {project.title}
+            {worksCount > 0 && <span className="index-works">작업 {worksCount}건</span>}
+          </span>
+          <span className="index-tags" aria-hidden="true">
+            {project.tags.join(' · ')}
+          </span>
         </span>
-        <span className="project-title">{project.title}</span>
-        <span className="project-period">
-          {project.period}
-          {worksCount > 0 && <span className="project-works-count">작업 {worksCount}건</span>}
-        </span>
-        <span className="project-more" aria-hidden="true">
+        <span className="index-period">{project.period}</span>
+        <span className="index-arrow" aria-hidden="true">
           →
         </span>
+        {project.image && (
+          <span className="index-thumb" aria-hidden="true">
+            <img src={project.image} alt="" loading="lazy" />
+          </span>
+        )}
       </a>
     </li>
   );
 }
 
 export default function Projects() {
-  const [activeGroup, setActiveGroup] = useState<string>(COMPANY_TABS[0].group);
-
-  const counts = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const tab of COMPANY_TABS) {
-      map.set(tab.group, projects.filter((p) => p.group === tab.group).length);
-    }
-    return map;
-  }, []);
-
-  const visible = useMemo(
-    () => projects.filter((p) => p.group === activeGroup),
-    [activeGroup],
-  );
-  const activeTab = COMPANY_TABS.find((tab) => tab.group === activeGroup);
-
+  let runningIndex = 0;
   return (
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="inner">
         <Reveal>
-          <h2 id="projects-title" className="section-title en-font">
-            Projects
-          </h2>
+          <div className="section-head">
+            <span className="section-num" aria-hidden="true">
+              03
+            </span>
+            <h2 id="projects-title" className="section-title">
+              Projects
+            </h2>
+            <span className="section-note">전체 {projects.length}건 · 최신순</span>
+          </div>
         </Reveal>
 
-        <div className="company-tabs" role="tablist" aria-label="회사별 프로젝트">
-          {COMPANY_TABS.map((tab) => (
-            <button
-              key={tab.group}
-              type="button"
-              role="tab"
-              aria-selected={activeGroup === tab.group}
-              className={activeGroup === tab.group ? 'is-active' : undefined}
-              onClick={() => setActiveGroup(tab.group)}
-            >
-              {tab.label}
-              <span className="company-tab-period en-font">{tab.period}</span>
-              <span className="filter-count">{counts.get(tab.group)}</span>
-            </button>
-          ))}
-        </div>
-
-        <p className="filter-result" aria-live="polite">
-          {activeTab?.label} · {activeTab?.period} · {visible.length}개 프로젝트
-        </p>
-
-        {/* key에 activeGroup을 넣어 탭이 바뀔 때 카드 등장 애니메이션이 다시 실행됩니다. */}
-        <ul className="project-grid" key={activeGroup}>
-          {visible.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
-        </ul>
+        {COMPANY_SECTIONS.map((company) => {
+          const items = projects.filter((p) => p.group === company.group);
+          const start = runningIndex;
+          runningIndex += items.length;
+          return (
+            <div className="company-block" key={company.group}>
+              <Reveal>
+                <div className="company-head">
+                  <h3 className="company-name">{company.label}</h3>
+                  <span className="company-period">{company.period}</span>
+                  <span className="company-count">{items.length}개 프로젝트</span>
+                </div>
+              </Reveal>
+              <ol className="index-list">
+                {items.map((project, i) => (
+                  <ProjectRow key={project.id} project={project} index={start + i} />
+                ))}
+              </ol>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
