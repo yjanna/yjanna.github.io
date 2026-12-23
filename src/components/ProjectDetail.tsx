@@ -118,7 +118,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         {works.length > 0 && (
           <div className="works">
             <h3 className="works-title">
-              전체 작업 <span className="works-total">{works.length}건</span>
+              대표 작업 <span className="works-total">{works.length}건</span>
             </h3>
             {years.map((year) => {
               const yearWorks = works.filter((w) => w.year === year);
